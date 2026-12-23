@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest'
+import {
+  formatLetterPosition,
+  letterPhases,
+  nextLetterPhase,
+  pauseAfter,
+  shouldCelebrate,
+  splitGraphemes,
+  letterTiming,
+} from './letterSequence.ts'
+
+describe('letter sequence', () => {
+  it('preserves the original text, including emoji and line breaks', () => {
+    const message = 'Hello 💌\nCafé — “you”'
+    const parts = splitGraphemes(message)
+
+    expect(parts.join('')).toBe(message)
+    expect(parts).toContain('\n')
+    expect(parts).toContain('💌')
+    for (const part of parts) {
+      expect(part).not.toMatch(/[\uD800-\uDBFF]$/)
+    }
+  })
+
+  it('keeps a joined emoji sequence together when segmentation is available', () => {
+    const family = '👨‍👩‍👧‍👦'
+    const parts = splitGraphemes(family)
+
+    expect(parts.join('')).toBe(family)
+    if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
+      expect(parts).toEqual([family])
+    }
+  })
+
+  it('pauses briefly after punctuation and line breaks', () => {
+    expect(pauseAfter('.')).toBe(letterTiming.punctuationPauseMs)
+    expect(pauseAfter('!')).toBe(letterTiming.punctuationPauseMs)
+    expect(pauseAfter(',')).toBe(letterTiming.commaPauseMs)
+    expect(pauseAfter('\n')).toBe(letterTiming.linePauseMs)
+    expect(pauseAfter('a')).toBe(0)
+  })
+
+  it('walks the envelope phases and stops before the handwriting finishes itself', () => {
+    expect(nextLetterPhase('closed')).toBe('opening')
+    expect(nextLetterPhase('settling')).toBe('writing')
+    expect(nextLetterPhase('writing')).toBeNull()
+    expect(nextLetterPhase('complete')).toBeNull()
+    expect(letterPhases).toContain('emerging')
+  })
+
+  it('numbers the current letter', () => {
+    expect(formatLetterPosition(0, 24)).toBe('01 of 24')
+  })
+
+  it('celebrates once, only after the letter is complete', () => {
+    expect(shouldCelebrate('writing', false, false)).toBe(false)
+    expect(shouldCelebrate('complete', false, false)).toBe(true)
+    expect(shouldCelebrate('complete', true, false)).toBe(false)
+    expect(shouldCelebrate('complete', false, true)).toBe(false)
+  })
+})

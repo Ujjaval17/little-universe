@@ -1,0 +1,22 @@
+// Durations are the millisecond form of src/styles/motion.ts.
+
+:root {
+  --duration-micro: 160ms;
+  --duration-standard: 280ms;
+  --duration-route: 500ms;
+  --duration-exit: 320ms;
+  --duration-cinematic: 1400ms;
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

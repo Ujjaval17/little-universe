@@ -1,0 +1,25 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary {
+  border-color: var(--color-blush-deep);
+  background: var(--color-ivory);
+  box-shadow: var(--shadow-soft);
+}
+
+.quiet {
+  padding-inline: var(--space-3);
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}

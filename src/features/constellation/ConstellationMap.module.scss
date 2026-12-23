@@ -1,0 +1,251 @@
+.map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  --light-x: 50%;
+  --light-y: 42%;
+}
+
+.light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    rgb(220 213 241 / 18%),
+    transparent 26%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.figure {
+  position: absolute;
+  inset: 8% 6% 12%;
+  width: 88%;
+  height: 80%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.line {
+  stroke: rgb(232 226 245 / 50%);
+  stroke-width: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+
+.lineHot {
+  stroke: rgb(255 250 245 / 92%);
+  filter: drop-shadow(0 0 2px rgb(255 250 245 / 55%));
+}
+
+.alive .line {
+  stroke-dasharray: 4000;
+  stroke-dashoffset: 4000;
+  animation: draw-line 1.15s cubic-bezier(0.22, 0.7, 0.2, 1) forwards;
+}
+
+.alive .line:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.alive .line:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.alive .line:nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+.dust {
+  fill: rgb(255 250 245 / 70%);
+}
+
+.alive .dust {
+  animation: twinkle 4.8s ease-in-out infinite;
+}
+
+.stars {
+  position: absolute;
+  inset: 8% 6% 12%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.star {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  color: #f4efe6;
+  text-decoration: none;
+  transform: translate(-50%, calc(-1.3rem * var(--scale)));
+  --glow: #f3e2c4;
+}
+
+.star:focus-visible {
+  outline: 2px solid #f4efe6;
+  outline-offset: 6px;
+  border-radius: 999px;
+}
+
+.glyph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(2.6rem * var(--scale));
+  height: calc(2.6rem * var(--scale));
+}
+
+.flare,
+.flare::before,
+.flare::after {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: linear-gradient(90deg, transparent, rgb(255 252 248 / 92%), transparent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.flare {
+  width: 100%;
+  height: 1px;
+}
+
+.flare::before,
+.flare::after {
+  content: '';
+}
+
+.flare::before {
+  width: 100%;
+  height: 1px;
+}
+
+.flare::after {
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(transparent, rgb(255 252 248 / 92%), transparent);
+}
+
+.core {
+  position: relative;
+  width: calc(0.42rem * var(--scale));
+  height: calc(0.42rem * var(--scale));
+  border-radius: 50%;
+  background: #fffdf9;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 80%),
+    0 0 8px 2px var(--glow),
+    0 0 24px 8px var(--glow);
+}
+
+.warm {
+  --glow: #f0d7a8;
+}
+
+.cool {
+  --glow: #9eb6ff;
+}
+
+.violet {
+  --glow: #c9b6f5;
+}
+
+.blush {
+  --glow: #f0b7c6;
+}
+
+.label {
+  margin-top: 0.15rem;
+  color: rgb(244 239 230 / 88%);
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  letter-spacing: 0.04em;
+  text-shadow: 0 8px 18px rgb(4 6 16 / 70%);
+  white-space: nowrap;
+}
+
+.star:hover .glyph,
+.star:focus-visible .glyph,
+.current .glyph {
+  transform: scale(1.12);
+}
+
+.star:hover .label,
+.star:focus-visible .label,
+.current .label {
+  color: #fffdf9;
+}
+
+.current .flare {
+  animation: star-pulse 3.4s ease-in-out infinite;
+}
+
+.skyCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 32% 38%, rgb(70 52 110 / 55%), transparent 46%),
+    radial-gradient(ellipse at 68% 42%, rgb(120 64 88 / 24%), transparent 36%),
+    #07060a;
+}
+
+.pageTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip-path: inset(50%);
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes star-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .alive .light {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .dust,
+  .flare,
+  .glyph {
+    animation: none;
+    transition: none;
+  }
+}

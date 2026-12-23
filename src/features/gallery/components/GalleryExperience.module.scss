@@ -1,0 +1,294 @@
+.lab {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(88 62 108 / 48%), transparent 46%),
+    radial-gradient(ellipse at 62% 38%, rgb(140 78 96 / 22%), transparent 34%),
+    radial-gradient(ellipse at 50% 58%, #16131c 0%, #07060a 70%);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.2px 1.2px at 18% 28%, rgb(255 250 245 / 72%), transparent),
+      radial-gradient(1px 1px at 74% 22%, rgb(220 213 241 / 80%), transparent),
+      radial-gradient(1px 1px at 32% 64%, rgb(255 248 242 / 55%), transparent),
+      radial-gradient(1.4px 1.4px at 84% 58%, rgb(239 207 210 / 70%), transparent),
+      radial-gradient(1px 1px at 48% 18%, rgb(255 253 249 / 60%), transparent),
+      radial-gradient(1px 1px at 12% 76%, rgb(220 213 241 / 50%), transparent);
+    pointer-events: none;
+  }
+}
+
+.skipLink {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: 4;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+.wordmark {
+  position: absolute;
+  top: var(--space-5);
+  left: var(--page-gutter);
+  z-index: 2;
+  margin: 0;
+  color: #f4efe6;
+  font-size: var(--text-title);
+  text-shadow: 0 10px 28px rgb(4 8 18 / 55%);
+  pointer-events: none;
+}
+
+.halo,
+.glass {
+  display: none;
+}
+
+.halo {
+  position: absolute;
+  inset: 8% 6% 16%;
+  background:
+    radial-gradient(circle at 50% 46%, rgb(220 213 241 / 62%), transparent 62%),
+    radial-gradient(circle at 58% 42%, rgb(239 207 210 / 45%), transparent 58%);
+  pointer-events: none;
+}
+
+.glass {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: min(92vw, 960px);
+  height: min(62vh, 580px);
+  border: 1px solid rgb(255 255 255 / 62%);
+  border-radius: 46%;
+  background: rgb(255 253 249 / 34%);
+  box-shadow:
+    var(--shadow-soft),
+    inset 0 1px 0 rgb(255 255 255 / 72%);
+  opacity: 0.2;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(18px) saturate(1.12);
+  pointer-events: none;
+}
+
+.lab[data-stage='carousel'] .glass,
+.lab[data-stage='photo-view'] .glass {
+  width: min(42vw, 460px);
+  height: min(68vh, 620px);
+  border-radius: 50%;
+  opacity: 0.34;
+}
+
+.lab[data-stage='fallback'] .glass {
+  width: min(92vw, 980px);
+  height: min(68vh, 640px);
+  border-radius: 2rem;
+  opacity: 1;
+}
+
+.viewport {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: none;
+  transition: opacity 0.9s ease;
+}
+
+.lab[data-ready='true'] .viewport canvas {
+  opacity: 1;
+}
+
+.lab[data-ready='false'] .viewport {
+  cursor: default;
+}
+
+.arrival {
+  position: absolute;
+  z-index: 2;
+  bottom: max(5.5rem, calc(env(safe-area-inset-bottom) + 4.5rem));
+  left: 50%;
+  margin: 0;
+  color: rgb(244 239 230 / 82%);
+  font-size: var(--text-small);
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin: 0 auto var(--space-3);
+    border-radius: 50%;
+    background: var(--color-blush);
+    box-shadow: 0 0 14px var(--color-lavender);
+    animation: arrival-glow 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes arrival-glow {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.lab[data-stage='fallback'] {
+  background: transparent;
+
+  &::before {
+    display: none;
+  }
+
+  .halo,
+  .glass {
+    display: block;
+  }
+
+  .wordmark {
+    color: var(--color-ink);
+    text-shadow: none;
+  }
+
+  .indicator {
+    color: var(--color-muted);
+  }
+}
+
+.controls {
+  position: absolute;
+  bottom: max(var(--space-5), env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: center;
+  width: min(calc(100% - 2rem), 34rem);
+  transform: translateX(-50%);
+}
+
+.button {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+}
+
+.explore {
+  border-color: var(--color-blush-deep);
+}
+
+.indicator {
+  min-width: 5.5rem;
+  margin: 0;
+  color: rgb(244 239 230 / 82%);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+}
+
+.track {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  overflow-x: auto;
+  padding: var(--space-10) 12vw var(--space-12);
+  scroll-snap-type: x mandatory;
+}
+
+.card {
+  flex: 0 0 min(72vw, 300px);
+  padding: 0.7rem;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 1.4rem;
+  background: rgb(255 253 249 / 58%);
+  box-shadow: var(--shadow-soft);
+  scroll-snap-align: center;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.95rem;
+}
+
+.cardActive {
+  outline: 2px solid var(--color-blush-deep);
+  outline-offset: 4px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  background: rgb(57 52 61 / 28%);
+}
+
+.dialog {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: end;
+}
+
+.figure {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 72%);
+  border-radius: 1.5rem;
+  background: rgb(255 253 249 / 74%);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px);
+}
+
+.dialogImage {
+  width: min(86vw, 680px);
+  max-height: 72svh;
+  object-fit: contain;
+  border-radius: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport canvas,
+  .arrival::before {
+    animation: none;
+    transition: none;
+  }
+}

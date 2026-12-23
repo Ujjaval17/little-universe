@@ -1,0 +1,52 @@
+---
+description: Project-wide product, design, architecture and quality rules for A Little Universe of You
+alwaysApply: true
+---
+
+# Project identity
+
+This is a personalized birthday experience dedicated entirely to the birthday girl. It is not a generic birthday template and must not centre the creator's relationship or shared memories unless explicit content is supplied.
+
+# Product and design rules
+
+- Follow `PROJECT_PLAN.md` and `DESIGN_GUIDELINES.md` as the source of truth.
+- Visual direction: dreamy light, cream, blush, lavender and restrained soft gradients.
+- The signature gallery is a 3D photo globe that transitions through a controlled burst into a circular 3D photo carousel.
+- The initial globe photos are intentionally slightly softened/blurred; individual photos become sharp during the reveal.
+- Motion is cinematic for the intro, smooth for navigation and subtle for routine interactions.
+- Prioritize accessibility, readability, mobile usability and performance over decorative effects.
+- Never invent names, dates, captions, personal memories or birthday messages.
+
+# Engineering rules
+
+- Use strict TypeScript. Avoid `any`; model API and component data explicitly.
+- Keep R3F/Three.js scene code isolated from regular DOM components.
+- Use semantic HTML and accessible controls. Essential actions must not depend on hover.
+- Respect `prefers-reduced-motion` and provide a non-WebGL fallback.
+- Avoid unnecessary dependencies. Explain before adding a new library.
+- Do not introduce a UI framework without approval.
+- Keep styles in SCSS/CSS Modules; avoid large inline style objects.
+- Keep data access in typed service/hooks modules, not scattered through presentational components.
+- Clean up realtime subscriptions, event listeners, animation loops and GPU resources.
+- Lazy-load gallery assets and optimize textures.
+- Never autoplay audio.
+
+# Security rules
+
+- Never place service-role keys, passwords or private tokens in frontend code.
+- Never assume a hidden route is private.
+- Enforce owner access and data access through Supabase Auth/RLS or a verified server-side function.
+- Public guests must not read all wishes, access private gallery assets, approve wishes or delete content.
+- Treat guest messages and filenames as untrusted input. Render message text safely; never inject raw HTML.
+- Validate guest submissions on the server as well as the client.
+
+# Workflow rules
+
+- Read the relevant documentation before coding.
+- Inspect existing files before editing.
+- Implement one approved phase at a time.
+- Preserve unrelated working code.
+- Add tests for validation, state transitions and critical interactions.
+- Run typecheck, lint, tests and build after meaningful changes.
+- Report changed files, verification results and unresolved risks.
+- Do not claim a task is complete if it has not been tested.

@@ -1,0 +1,24 @@
+// Keep these widths aligned with src/styles/breakpoints.ts.
+// 48rem / 64rem / 80rem match 768 / 1024 / 1280 at a 16px root.
+
+$breakpoint-tablet: 48rem;
+$breakpoint-desktop: 64rem;
+$breakpoint-wide: 80rem;
+
+@mixin tablet {
+  @media (min-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @media (min-width: $breakpoint-wide) {
+    @content;
+  }
+}

@@ -1,0 +1,28 @@
+.panel {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-4);
+  width: min(var(--page-width), 100%);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: var(--space-8) var(--page-gutter);
+}
+
+.title {
+  font-size: var(--text-headline);
+}
+
+.message {
+  color: var(--color-muted);
+}
+
+.action {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-ivory);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+}

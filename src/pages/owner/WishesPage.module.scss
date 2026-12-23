@@ -1,0 +1,60 @@
+.scene {
+  position: relative;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 28% 26%, rgb(255 246 232 / 10%), transparent 18%),
+    radial-gradient(ellipse at 72% 34%, rgb(175 162 213 / 12%), transparent 32%),
+    #0b0914;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--glow-x, 62%) var(--glow-y, 34%),
+    rgb(220 213 241 / 10%),
+    rgb(239 207 210 / 4%) 18%,
+    transparent 34%
+  );
+  mix-blend-mode: screen;
+  transition: background 180ms var(--ease-enter);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  color: #f4efe6;
+
+  > article > h1 {
+    color: #fffdf9;
+    text-shadow: 0 2px 22px rgb(12 10 20 / 72%);
+  }
+}
+
+.statusText {
+  color: rgb(244 239 230 / 82%);
+  text-shadow: 0 1px 16px rgb(12 10 20 / 70%);
+}
+
+.retry {
+  justify-self: start;
+  color: #f4efe6;
+  text-shadow: 0 1px 16px rgb(12 10 20 / 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    transition: none;
+  }
+}

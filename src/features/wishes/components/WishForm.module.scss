@@ -1,0 +1,44 @@
+.form,
+.confirmation {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 36rem;
+}
+
+.confirmationTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 400;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-ivory);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 9rem;
+}
+
+.error {
+  color: var(--color-ink);
+  font-size: var(--text-small);
+}
+
+.honey {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

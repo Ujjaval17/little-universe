@@ -1,0 +1,24 @@
+.shell {
+  min-height: 100svh;
+}
+
+.skipLink {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: var(--z-skip-link);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+.main {
+  min-height: 100svh;
+}
