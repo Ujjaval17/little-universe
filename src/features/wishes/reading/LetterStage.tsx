@@ -1,8 +1,8 @@
-import { Fragment, useEffect, useRef, type ReactNode } from 'react'
+import { Fragment, useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
 import { Button } from '@/components/common/Button.tsx'
 import type { OwnerWish } from '@/features/wishes/loadOwnerWishes.ts'
 import { LetterConfetti } from './LetterConfetti.tsx'
-import type { LetterPhase } from './letterSequence.ts'
+import { letterMetricsFor, type LetterMetrics, type LetterPhase } from './letterSequence.ts'
 import { useLetterReading } from './useLetterReading.ts'
 import styles from './LetterStage.module.scss'
 
@@ -46,6 +46,16 @@ export function LetterExperience({ wish, reducedMotion, onReady }: LetterExperie
   const reading = useLetterReading(wish.message, reducedMotion)
   const bodyRef = useRef<HTMLDivElement>(null)
   const headingId = `wish-sender-${wish.id}`
+  const metrics = useMemo<LetterMetrics>(() => letterMetricsFor(reading.graphemes.length), [reading.graphemes.length])
+  const revealed =
+    reading.phase === 'settling' || reading.phase === 'writing' || reading.phase === 'complete'
+const scaleStyle = revealed
+    ? ({
+        '--letter-scale': String(metrics.scale),
+        '--letter-body-max-svh': `${metrics.bodyMaxSvh}`,
+        '--letter-max-height': '26rem',
+      } as CSSProperties)
+    : undefined
 
   useEffect(() => {
     void import('@fontsource/caveat/400.css')
@@ -79,7 +89,13 @@ export function LetterExperience({ wish, reducedMotion, onReady }: LetterExperie
         confetti={reading.celebrate}
         onConfettiDone={reading.dismissCelebration}
       >
-        <article className={styles.letter} aria-labelledby={headingId} aria-busy={reading.phase !== 'complete'}>
+        <article
+          className={styles.letter}
+          data-revealed={revealed ? 'true' : 'false'}
+          style={scaleStyle}
+          aria-labelledby={headingId}
+          aria-busy={reading.phase !== 'complete'}
+        >
             <div className={styles.body} ref={bodyRef}>
               <p className={styles.message} data-testid="wish-message">
                 {reading.graphemes.map((grapheme, index) => (

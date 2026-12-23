@@ -48,7 +48,7 @@ export const musicTracks = {
   landing: {
     id: 'landing',
     title: 'Landing',
-    src: '/audio/placeholder-landing.wav',
+    src: '/audio/home.mp3',
     loop: true,
   },
   universe: {
@@ -60,7 +60,7 @@ export const musicTracks = {
   constellation: {
     id: 'constellation',
     title: 'Constellation',
-    src: '/audio/placeholder-constellation.wav',
+    src: '/audio/home.mp3',
     loop: true,
   },
   wishes: {
@@ -128,7 +128,10 @@ export function firstGallerySong(): MusicTrack {
   return song
 }
 
-export function trackForPath(pathname: string): MusicTrack {
+export function trackForPath(pathname: string): MusicTrack | null {
+  if (isSilentMusicPath(pathname)) {
+    return null
+  }
   const section = trackIdForPath(pathname)
   if (section === 'gallery') {
     return firstGallerySong()
@@ -140,8 +143,14 @@ export function isGalleryMusicPath(pathname: string): boolean {
   return trackIdForPath(pathname) === 'gallery'
 }
 
+const silentPaths = new Set<string>([routes.entry, routes.wish, routes.story])
+
+export function isSilentMusicPath(pathname: string): boolean {
+  return silentPaths.has(pathname)
+}
+
 export function isAutoPlayMusicPath(pathname: string): boolean {
-  return pathname === routes.wishes
+  return pathname === routes.ownerHome || pathname === routes.wishes
 }
 
 export function isGallerySongId(id: MusicTrackId | null): id is GallerySongId {

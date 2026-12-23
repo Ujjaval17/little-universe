@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   formatLetterPosition,
+  letterMetricsFor,
   letterPhases,
   nextLetterPhase,
   pauseAfter,
@@ -30,6 +31,20 @@ describe('letter sequence', () => {
     if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
       expect(parts).toEqual([family])
     }
+  })
+
+  it('grows the letter and body for longer messages and caps them', () => {
+    const short = letterMetricsFor(10)
+    const medium = letterMetricsFor(600)
+    const long = letterMetricsFor(3000)
+
+    expect(short.scale).toBeLessThan(medium.scale)
+    expect(medium.scale).toBeLessThan(long.scale)
+    expect(medium.bodyMaxSvh).toBeGreaterThan(short.bodyMaxSvh)
+    expect(long.scale).toBeLessThanOrEqual(1.6)
+    expect(long.bodyMaxSvh).toBeLessThanOrEqual(72)
+    expect(short.scale).toBeGreaterThanOrEqual(1)
+    expect(short.bodyMaxSvh).toBeGreaterThanOrEqual(48)
   })
 
   it('pauses briefly after punctuation and line breaks', () => {

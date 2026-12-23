@@ -45,6 +45,7 @@ export function MusicProvider({ children, engine, random = Math.random }: MusicP
   const [unlocked, setUnlocked] = useState(false)
   const [track, setTrack] = useState<MusicTrack>(musicTracks.landing)
   const [canSkip, setCanSkip] = useState(false)
+  const [silent, setSilent] = useState(false)
   const [snapshot, setSnapshot] = useState<AudioEngineSnapshot>(() => ({
     ...idleSnapshot,
     muted: readMutedPreference(),
@@ -52,12 +53,20 @@ export function MusicProvider({ children, engine, random = Math.random }: MusicP
 
   const applyTrack = useCallback((nextTrack: MusicTrack, shouldPlay: boolean) => {
     trackRef.current = nextTrack
+    setSilent(false)
     setTrack(nextTrack)
     const current = engineRef.current
     if (!current) {
       return
     }
     void current.transitionTo(nextTrack, shouldPlay).catch(() => undefined)
+  }, [])
+
+  const applySilence = useCallback(() => {
+    trackRef.current = musicTracks.landing
+    setSilent(true)
+    setTrack(musicTracks.landing)
+    engineRef.current?.pause()
   }, [])
 
   const prefetchUpcomingGallerySong = useCallback(() => {
@@ -214,6 +223,13 @@ export function MusicProvider({ children, engine, random = Math.random }: MusicP
         nextTrack = currentGallerySong(playlistRef.current)
       }
 
+      if (!nextTrack) {
+        galleryPathRef.current = false
+        setCanSkip(false)
+        applySilence()
+        return
+      }
+
       if (trackRef.current.id === nextTrack.id) {
         trackRef.current = nextTrack
         setTrack(nextTrack)
@@ -226,7 +242,7 @@ export function MusicProvider({ children, engine, random = Math.random }: MusicP
       const shouldPlay = unlockedRef.current && playIntentRef.current
       applyTrack(nextTrack, shouldPlay)
     },
-    [applyTrack],
+    [applyTrack, applySilence],
   )
 
   const value = useMemo<MusicContextValue>(
@@ -237,6 +253,7 @@ export function MusicProvider({ children, engine, random = Math.random }: MusicP
       fading: snapshot.fading,
       error: snapshot.error,
       track,
+      silent,
       canSkip,
       unlockAndPlay,
       play,
@@ -259,6 +276,7 @@ export function MusicProvider({ children, engine, random = Math.random }: MusicP
       toggleMute,
       togglePlay,
       track,
+      silent,
       unlockAndPlay,
       unlocked,
     ],

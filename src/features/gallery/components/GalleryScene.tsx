@@ -460,7 +460,7 @@ export function GalleryScene({
       const texture = maps[photoIndexForTile(index, samplePhotos.length)]
       const imageAspect = texture ? textureAspect(texture) : 1
       const globeSize = { width: globeWidth, height: globeHeight }
-      const carouselHeight = 0.38 + ring.emphasis * 0.96
+      const carouselHeight = 0.46 + ring.emphasis * 1.12
       const carouselSize = carouselTileSize(carouselHeight, imageAspect)
       const reveal = Math.min(1, Math.max(0, (progress - 0.18) / 0.82))
       const ease = reveal * reveal * (3 - 2 * reveal)

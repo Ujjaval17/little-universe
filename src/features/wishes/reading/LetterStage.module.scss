@@ -123,6 +123,14 @@
   transition: transform 1.32s cubic-bezier(0.16, 0.72, 0.18, 1);
 }
 
+.stage[data-revealed='true'] .letter {
+  max-height: min(calc(var(--letter-max-height, 26rem) * var(--letter-scale, 1)), calc(78svh - 6rem));
+}
+
+.stage[data-revealed='true'] .body {
+  max-height: calc(var(--letter-body-max-svh, 48) * 1svh);
+}
+
 .stage[data-phase='emerging'] .letter {
   transform: translateY(26%);
 }
@@ -155,6 +163,7 @@
   color: var(--color-ink);
   font-family: 'Caveat', 'Segoe Print', 'Segoe Script', 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', cursive;
   font-size: clamp(1.7rem, 3vw, 2.05rem);
+  font-size: calc(clamp(1.7rem, 3vw, 2.05rem) * var(--letter-scale, 1));
   line-height: 1.45;
   white-space: pre-wrap;
   overflow-wrap: anywhere;

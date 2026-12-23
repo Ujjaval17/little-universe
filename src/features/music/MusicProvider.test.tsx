@@ -70,11 +70,17 @@ function renderAt(path: string) {
 }
 
 describe('global music playback', () => {
-  it('does not start music when the site first loads', () => {
+  it('shows no player and starts no music when the site first loads on a silent route', () => {
     const play = vi.spyOn(window.HTMLMediaElement.prototype, 'play')
     renderAt(routes.entry)
-    expect(screen.getByRole('button', { name: musicCopy.play })).toBeInTheDocument()
+
+    expect(screen.queryByRole('button', { name: musicCopy.play })).not.toBeInTheDocument()
     expect(play).not.toHaveBeenCalled()
+  })
+
+  it('shows no player on the wish page', () => {
+    renderAt(routes.wish)
+    expect(screen.queryByRole('button', { name: musicCopy.play })).not.toBeInTheDocument()
   })
 
   it('starts the constellation track after the introduction is opened', async () => {

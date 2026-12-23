@@ -16,13 +16,19 @@ describe('music route mapping', () => {
       '/audio/gallery2.mp3',
       '/audio/gallery3.mp3',
     ])
-    expect(trackForPath(routes.gallery).src).toMatch(/\/audio\/gallery[123]\.mp3/)
+    expect(trackForPath(routes.gallery)!.src).toMatch(/\/audio\/gallery[123]\.mp3/)
   })
 
   it('keeps guest, story and unknown paths on the nearest planned track', () => {
     expect(trackIdForPath(routes.wish)).toBe('landing')
     expect(trackIdForPath(routes.story)).toBe('constellation')
     expect(trackIdForPath('/gallery-lab')).toBe('gallery')
-    expect(trackForPath('/missing').id).toBe('landing')
+    expect(trackForPath('/missing')!.id).toBe('landing')
+  })
+
+  it('returns no music for silent paths', () => {
+    expect(trackForPath(routes.entry)).toBeNull()
+    expect(trackForPath(routes.wish)).toBeNull()
+    expect(trackForPath(routes.story)).toBeNull()
   })
 })

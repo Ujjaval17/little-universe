@@ -8,9 +8,12 @@ import styles from './MusicPlayer.module.scss'
 
 export function MusicPlayer() {
   const { pathname } = useLocation()
-  const reducedMotion = usePrefersReducedMotion()
-  const { playing, muted, error, canSkip, togglePlay, toggleMute, next } = useMusic()
+  const { playing, muted, error, canSkip, silent, togglePlay, toggleMute, next } = useMusic()
   const [expanded, setExpanded] = useState(false)
+  const reducedMotion = usePrefersReducedMotion()
+  if (silent) {
+    return null
+  }
   const sky = isSkyMusicPath(pathname)
   const gallery = pathname === routes.gallery || pathname === '/gallery-lab'
   const wishes = pathname === routes.wishes

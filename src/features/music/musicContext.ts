@@ -8,6 +8,7 @@ export type MusicContextValue = {
   fading: boolean
   error: string | null
   track: MusicTrack
+  silent: boolean
   canSkip: boolean
   unlockAndPlay: () => Promise<void>
   play: () => Promise<void>

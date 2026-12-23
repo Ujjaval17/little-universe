@@ -69,7 +69,7 @@ export async function loadOwnerWishes(): Promise<OwnerWishList> {
   const { data, error } = await client
     .from('wishes')
     .select('id, sender_name, message, status, created_at')
-    .order('created_at', { ascending: false })
+    .order('created_at', { ascending: true })
 
   return interpretOwnerWishes(error, data)
 }

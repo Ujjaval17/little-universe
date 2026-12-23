@@ -99,3 +99,25 @@ export function shouldCelebrate(
 function padCount(value: number): string {
   return String(value).padStart(2, '0')
 }
+
+export type LetterMetrics = {
+  scale: number
+  bodyMaxSvh: number
+}
+
+const SHORT_MAX = 600
+const LONG_MAX = 2200
+
+export function letterMetricsFor(graphemeCount: number): LetterMetrics {
+  const count = Math.max(graphemeCount, 0)
+  if (count === 0) {
+    return { scale: 1, bodyMaxSvh: 48 }
+  }
+  const ratio = Math.min(count, LONG_MAX) / SHORT_MAX
+  const scale = 1 + 0.6 * (1 - Math.exp(-ratio))
+  const bodyMaxSvh = 48 + Math.min(24, 40 * (1 - Math.exp(-ratio)))
+  return {
+    scale: Math.min(1.6, scale),
+    bodyMaxSvh: Math.min(72, bodyMaxSvh),
+  }
+}

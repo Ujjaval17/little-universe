@@ -11,7 +11,7 @@ afterEach(() => {
   sessionStorage.clear()
 })
 
-function renderPlayer(path = '/') {
+function renderPlayer(path = '/missing') {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <MusicProvider>
@@ -42,8 +42,8 @@ describe('music player', () => {
   })
 
   it('keeps song names hidden and offers next only on the gallery player', async () => {
-    const { unmount } = renderPlayer('/')
-    expect(screen.queryByText('Landing')).not.toBeInTheDocument()
+    const { unmount } = renderPlayer('/missing')
+    expect(screen.queryByText('Constellation')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: musicCopy.next })).not.toBeInTheDocument()
     unmount()
 
