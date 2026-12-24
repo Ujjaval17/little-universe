@@ -103,21 +103,23 @@ function padCount(value: number): string {
 export type LetterMetrics = {
   scale: number
   bodyMaxSvh: number
+  stageHeight: string
+  long: boolean
 }
 
-const SHORT_MAX = 600
-const LONG_MAX = 2200
+const SHORT_STAGE = 'min(24rem, 62svh)'
+const COMPACT_MAX = 160
 
 export function letterMetricsFor(graphemeCount: number): LetterMetrics {
   const count = Math.max(graphemeCount, 0)
-  if (count === 0) {
-    return { scale: 1, bodyMaxSvh: 48 }
-  }
-  const ratio = Math.min(count, LONG_MAX) / SHORT_MAX
-  const scale = 1 + 0.6 * (1 - Math.exp(-ratio))
-  const bodyMaxSvh = 48 + Math.min(24, 40 * (1 - Math.exp(-ratio)))
+  const long = count >= 600
   return {
-    scale: Math.min(1.6, scale),
-    bodyMaxSvh: Math.min(72, bodyMaxSvh),
+    scale: 1,
+    bodyMaxSvh: long ? 60 : 48,
+    stageHeight:
+      count >= COMPACT_MAX
+        ? 'min(40rem, calc(100svh - 9rem))' // leaves room for Previous/Next
+        : SHORT_STAGE,
+    long,
   }
 }

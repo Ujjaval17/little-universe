@@ -5,16 +5,117 @@
 }
 
 .skip {
-  position: relative;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 9;
   display: flex;
   justify-content: center;
   min-height: var(--touch-target);
+  padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(
+    to top,
+    rgb(11 9 20 / 78%),
+    rgb(11 9 20 / 0%)
+  );
+  pointer-events: none;
 }
 
 .skipButton {
   color: #f4efe6;
   text-shadow: 0 1px 16px rgb(12 10 20 / 70%);
+}
+
+.skipRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  pointer-events: auto;
+}
+
+.fullscreenButton {
+  color: #f4efe6;
+  text-shadow: 0 1px 16px rgb(12 10 20 / 70%);
+}
+
+.fullscreenLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--space-5) var(--space-7);
+  background: #0b0914;
+  animation: fullscreen-in 260ms ease-out;
+}
+
+.fullscreenTop {
+  display: flex;
+  justify-content: flex-end;
+  min-height: var(--touch-target);
+}
+
+.fullscreenScroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--space-4) 0 var(--space-8);
+}
+
+.fullscreenLetter {
+  width: min(100%, 62rem);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.fullscreenBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-blush-deep) transparent;
+}
+
+.fullscreenMessage {
+  margin: 0;
+  color: #f4efe6;
+  font-family: 'Caveat', 'Segoe Print', 'Segoe Script', 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', cursive;
+  font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.fullscreenMeta {
+  margin-top: var(--space-6);
+  text-align: right;
+}
+
+.fullscreenSignature {
+  margin: 0;
+  color: #f4efe6;
+  font-family: 'Caveat', 'Segoe Print', 'Segoe Script', cursive;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+@keyframes fullscreen-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .stage {
@@ -49,7 +150,6 @@
   width: min(94%, 30rem);
   aspect-ratio: 1.58 / 1;
   transform: translateX(-50%);
-  transform-style: preserve-3d;
 }
 
 .stage[data-phase='resting'] .assembly {
@@ -62,7 +162,6 @@
   position: absolute;
   inset: 0;
   transform-origin: center bottom;
-  transform-style: preserve-3d;
   transition: transform 1s cubic-bezier(0.22, 0.68, 0.2, 1);
 }
 
@@ -70,7 +169,7 @@
   position: absolute;
   z-index: 2;
   right: 11%;
-  bottom: 46%;
+  bottom: 36%;
   left: 11%;
   height: min(22rem, calc(100svh - 16rem));
   overflow: hidden;
@@ -82,15 +181,6 @@
 
 .stage[data-phase='emerging'] .letterRise {
   z-index: 4;
-}
-
-.stage[data-phase='settling'] .assembly,
-.stage[data-phase='writing'] .assembly,
-.stage[data-phase='complete'] .assembly,
-.stage[data-phase='settling'] .paper,
-.stage[data-phase='writing'] .paper,
-.stage[data-phase='complete'] .paper {
-  transform-style: flat;
 }
 
 .stage[data-phase='settling'] .letterRise,
@@ -111,6 +201,8 @@
   display: flex;
   flex-direction: column;
   min-height: 14.5rem;
+  width: min(100%, calc(var(--letter-width, 36rem) * var(--letter-scale, 1)));
+  max-width: min(100%, 62rem);
   max-height: min(26rem, 62svh);
   padding: clamp(1.25rem, 3vw, 2.2rem) clamp(1.15rem, 3vw, 2rem) clamp(1rem, 2vw, 1.5rem);
   border: 1px solid #eadfd4;
@@ -123,8 +215,46 @@
   transition: transform 1.32s cubic-bezier(0.16, 0.72, 0.18, 1);
 }
 
+.stage[data-fullscreen='true'] .letter {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: 100%;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem) clamp(1rem, 2.5vw, 2rem);
+  border-radius: 2px;
+}
+
+.stage[data-fullscreen='true'] .body,
+.stage[data-fullscreen='true'] .letter .body {
+  max-height: none;
+  min-height: 0;
+}
+
+.stage[data-fullscreen='true'] .meta,
+.stage[data-fullscreen='true'] .letter .meta {
+  margin-top: var(--space-5);
+}
+
+.stage[data-fullscreen='true'] .message,
+.stage[data-fullscreen='true'] .letter .message {
+  font-size: calc(clamp(1.7rem, 3vw, 2.05rem) * var(--letter-fullscreen-scale, 1));
+}
+
+.stage[data-fullscreen='true'] .skip {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  min-height: var(--touch-target);
+  padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, #0b0914f2, #0b091400);
+  pointer-events: none;
+}
+
 .stage[data-revealed='true'] .letter {
-  max-height: min(calc(var(--letter-max-height, 26rem) * var(--letter-scale, 1)), calc(78svh - 6rem));
+  width: min(100%, calc(var(--letter-width, 36rem) * var(--letter-scale, 1)));
+  max-height: min(calc(var(--letter-max-height, 26rem) * var(--letter-scale, 1)), max(14.5rem, calc(100svh - 28rem)));
 }
 
 .stage[data-revealed='true'] .body {
@@ -145,13 +275,15 @@
   flex: 1 1 auto;
   min-height: 3.5rem;
   max-height: min(48svh, 20rem);
-  overflow: auto;
+  overflow: hidden;
   scrollbar-width: thin;
   scrollbar-color: var(--color-blush-deep) transparent;
 }
 
-.stage[data-phase='complete'] .letter {
-  max-height: none;
+.stage[data-phase='settling'] .body,
+.stage[data-phase='writing'] .body,
+.stage[data-phase='complete'] .body {
+  overflow: auto;
 }
 
 .stage[data-phase='complete'] .body {
@@ -165,8 +297,10 @@
   font-size: clamp(1.7rem, 3vw, 2.05rem);
   font-size: calc(clamp(1.7rem, 3vw, 2.05rem) * var(--letter-scale, 1));
   line-height: 1.45;
+  letter-spacing: 0.005em;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .ink,
@@ -197,6 +331,10 @@
   text-align: right;
   opacity: 0;
   transition: opacity 0.7s ease;
+}
+
+.stage[data-fullscreen='true'] .meta {
+  opacity: 1;
 }
 
 .stage[data-phase='complete'] .meta {
@@ -278,8 +416,7 @@
   left: 0;
   height: 66%;
   transform-origin: top center;
-  transform-style: preserve-3d;
-  transform: rotateX(0deg);
+  transform: perspective(1100px) rotateX(0deg);
 }
 
 .flapFace {
@@ -303,7 +440,7 @@
 
 .stage[data-phase='emerging'] .flap {
   z-index: 1;
-  transform: rotateX(158deg);
+  transform: perspective(1100px) rotateX(158deg);
 }
 
 .stage[data-phase='settling'] .flap,
@@ -315,19 +452,19 @@
 
 @keyframes open-flap {
   0% {
-    transform: rotateX(0deg);
+    transform: perspective(1100px) rotateX(0deg);
   }
 
   34% {
-    transform: rotateX(52deg);
+    transform: perspective(1100px) rotateX(52deg);
   }
 
   56% {
-    transform: rotateX(118deg);
+    transform: perspective(1100px) rotateX(118deg);
   }
 
   100% {
-    transform: rotateX(158deg);
+    transform: perspective(1100px) rotateX(158deg);
   }
 }
 
@@ -335,6 +472,10 @@
 .stage[data-phase='writing'] .paper,
 .stage[data-phase='complete'] .paper {
   transform: translateY(8%) scale(0.97);
+}
+
+.stage[data-fullscreen='true'] .paper {
+  transform: translateY(0) scale(1);
 }
 
 @keyframes ink-blink {
@@ -349,7 +490,16 @@
     min-height: 22rem;
   }
 
-  .stage[data-phase='settling'],
+  .stage[data-fullscreen='true'] {
+    height: 100svh;
+    min-height: 100svh;
+    width: 100%;
+  }
+
+  .stage[data-fullscreen='true'] .skip {
+    position: fixed;
+    bottom: 0;
+  }
   .stage[data-phase='writing'],
   .stage[data-phase='complete'] {
     height: min(48rem, calc(100svh - 4.5rem));
@@ -367,7 +517,18 @@
     min-height: 12.5rem;
     padding: 1.2rem 1.05rem 1rem;
   }
+
+  .stage[data-revealed='true'] .letter {
+    max-height: min(calc(var(--letter-max-height, 26rem) * var(--letter-scale, 1)), max(12.5rem, calc(100svh - 24rem)));
+  }
 }
+
+.stage[data-fullscreen='true'] .letter,
+  .stage[data-fullscreen='true'] .body,
+  .stage[data-fullscreen='true'] .meta,
+  .stage[data-fullscreen='true'] .skip {
+    transform: none;
+  }
 
 @media (prefers-reduced-motion: reduce) {
   .stage,
@@ -379,7 +540,9 @@
   .meta,
   .ink,
   .unwritten,
-  .pen {
+  .pen,
+  .fullscreenLayer,
+  .skip {
     animation: none;
     transition: none;
   }
